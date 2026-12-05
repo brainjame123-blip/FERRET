@@ -1,0 +1,1148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ferret Haven | Classic Ferret Business</title>
+  <!-- Font Awesome 6 (free) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- Google Fonts for classic, elegant look -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Lora:wght@400;500;600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    /* ========== GLOBAL RESET & VARIABLES ========== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --cream: #fcf9f2;
+      --ivory: #fdfaf5;
+      --warm-beige: #efe5d5;
+      --classic-brown: #6b4f3a;
+      --deep-brown: #4a3729;
+      --gold: #c9a87c;
+      --soft-gold: #e6d8c3;
+      --text-dark: #2e241d;
+      --text-light: #5a4a3a;
+      --shadow-sm: 0 8px 20px rgba(0,0,0,0.06);
+      --shadow-md: 0 12px 28px rgba(0,0,0,0.1);
+      --border-radius: 8px;
+      --font-heading: 'Playfair Display', serif;
+      --font-body: 'Lora', serif;
+      --font-accent: 'Montserrat', sans-serif;
+    }
+
+    body {
+      background-color: var(--cream);
+      color: var(--text-dark);
+      font-family: var(--font-body);
+      line-height: 1.6;
+      scroll-behavior: smooth;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: var(--deep-brown);
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+      border-radius: var(--border-radius);
+    }
+
+    .container {
+      max-width: 1300px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ========== HEADER & NAVIGATION ========== */
+    .main-header {
+      background-color: var(--ivory);
+      box-shadow: var(--shadow-sm);
+      padding: 18px 0;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      border-bottom: 2px solid var(--soft-gold);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .logo {
+      font-family: var(--font-heading);
+      font-size: 2rem;
+      font-weight: 900;
+      color: var(--classic-brown);
+      letter-spacing: 2px;
+    }
+
+    .logo i {
+      color: var(--gold);
+      margin-right: 8px;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 28px;
+      list-style: none;
+      font-family: var(--font-accent);
+      font-weight: 500;
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .nav-links a {
+      color: var(--text-light);
+      transition: color 0.2s, border-bottom 0.2s;
+      padding-bottom: 4px;
+      border-bottom: 2px solid transparent;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--classic-brown);
+      border-bottom-color: var(--gold);
+    }
+
+    /* ========== PAGE SECTIONS (each styled distinctly) ========== */
+    .page-section {
+      padding: 80px 0;
+      border-bottom: 1px dashed var(--soft-gold);
+    }
+
+    .page-section:last-child {
+      border-bottom: none;
+    }
+
+    .section-title {
+      font-size: 2.8rem;
+      text-align: center;
+      margin-bottom: 20px;
+      position: relative;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    .section-title:after {
+      content: '';
+      display: block;
+      width: 80px;
+      height: 3px;
+      background: var(--gold);
+      margin: 18px auto 0;
+      border-radius: 4px;
+    }
+
+    .section-subtitle {
+      text-align: center;
+      font-family: var(--font-accent);
+      color: var(--text-light);
+      letter-spacing: 1px;
+      font-size: 1rem;
+      text-transform: uppercase;
+      margin-bottom: 50px;
+    }
+
+    /* ========== 1. HOME (DISTINCT) ========== */
+    .home-section {
+      min-height: calc(100vh - 82px);
+      padding: 56px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-image:
+        linear-gradient(rgba(46, 36, 29, 0.18), rgba(46, 36, 29, 0.18)),
+        url("images/Beautiful white ferret on striped bedding.jpeg");
+      background-size: cover;
+      background-position: center 48%;
+      background-repeat: no-repeat;
+      border-bottom: 3px solid var(--soft-gold);
+    }
+
+    .home-hero {
+      width: 100%;
+      max-width: 1300px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+      text-align: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .home-hero h1 {
+      font-size: 4rem;
+      font-weight: 900;
+      color: #fff;
+      text-shadow: 0 3px 16px rgba(46, 36, 29, 0.75);
+      margin-bottom: 10px;
+      letter-spacing: 2px;
+    }
+
+    .home-hero .tagline {
+      font-family: var(--font-accent);
+      font-size: 1.3rem;
+      font-weight: 500;
+      color: #fff;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+      text-shadow: 0 2px 10px rgba(46, 36, 29, 0.85);
+    }
+
+    /* The homepage picture is used as the full-hero background. */
+    .home-hero-image {
+      display: none;
+    }
+
+    .home-cta {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: 30px;
+    }
+
+    .btn {
+      padding: 14px 34px;
+      border-radius: 40px;
+      font-family: var(--font-accent);
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      font-size: 0.9rem;
+      transition: all 0.25s;
+      display: inline-block;
+      border: 2px solid transparent;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--classic-brown);
+      color: white;
+      border-color: var(--classic-brown);
+    }
+
+    .btn-primary:hover {
+      background: var(--deep-brown);
+      border-color: var(--deep-brown);
+      transform: translateY(-3px);
+      box-shadow: 0 8px 16px rgba(107, 79, 58, 0.2);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--classic-brown);
+      border-color: var(--classic-brown);
+    }
+
+    .btn-outline:hover {
+      background: var(--classic-brown);
+      color: white;
+      transform: translateY(-3px);
+    }
+
+    /* ========== 2. AVAILABLE FERRETS (DISTINCT) ========== */
+    .available-section {
+      background-color: var(--ivory);
+    }
+
+    .ferret-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 30px;
+    }
+
+    .ferret-card {
+      background: white;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.3s;
+      border: 1px solid var(--soft-gold);
+      text-align: center;
+      padding-bottom: 20px;
+    }
+
+    .ferret-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .ferret-card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      border-radius: 0;
+    }
+
+    .ferret-card h3 {
+      font-size: 1.6rem;
+      margin: 18px 0 6px;
+    }
+
+    .ferret-card .ferret-detail {
+      font-family: var(--font-accent);
+      color: var(--text-light);
+      font-size: 0.9rem;
+      margin-bottom: 6px;
+    }
+
+    .ferret-price {
+      font-weight: 700;
+      color: var(--classic-brown);
+      font-size: 1.4rem;
+      margin: 12px 0;
+    }
+
+    .ferret-card .btn {
+      padding: 10px 26px;
+      font-size: 0.8rem;
+      margin-top: 8px;
+    }
+
+    /* ========== 3. GALLERY (DISTINCT) ========== */
+    .gallery-section {
+      background: #eae1d3;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-bottom: 30px;
+    }
+
+    .gallery-grid img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      border-radius: 12px;
+      border: 3px solid white;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s, box-shadow 0.2s;
+      cursor: pointer;
+    }
+
+    .gallery-grid img:hover {
+      transform: scale(1.02);
+      box-shadow: var(--shadow-md);
+    }
+
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 24px;
+      margin-top: 20px;
+    }
+
+    .video-item {
+      background: white;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--soft-gold);
+      padding: 12px;
+    }
+
+    .video-item video {
+      width: 100%;
+      aspect-ratio: 16/9;
+      display: block;
+      object-fit: contain;
+      background: #000;
+      border-radius: 12px;
+      border: none;
+    }
+
+    .video-item p {
+      text-align: center;
+      font-family: var(--font-accent);
+      font-size: 0.9rem;
+      margin-top: 10px;
+      color: var(--classic-brown);
+    }
+
+    /* ========== 4. SERVICES (DISTINCT) ========== */
+    .services-section {
+      background: linear-gradient(to right, #f9f4ec, #f3ede3);
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 30px;
+    }
+
+    .service-card {
+      background: white;
+      padding: 32px 24px;
+      border-radius: 20px;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+      border-bottom: 6px solid var(--gold);
+      transition: all 0.25s;
+    }
+
+    .service-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-md);
+      border-bottom-color: var(--classic-brown);
+    }
+
+    .service-card i {
+      font-size: 2.8rem;
+      color: var(--gold);
+      margin-bottom: 18px;
+    }
+
+    .service-card h3 {
+      font-size: 1.5rem;
+      margin-bottom: 12px;
+    }
+
+    .service-card p {
+      color: var(--text-light);
+      font-size: 0.95rem;
+    }
+
+    /* ========== 5. SHOP (DISTINCT) ========== */
+    .shop-section {
+      background-color: #fcf7f0;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 26px;
+    }
+
+    .product-card {
+      background: white;
+      border-radius: 18px;
+      padding: 20px 20px 25px;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--soft-gold);
+      transition: all 0.2s;
+    }
+
+    .product-card:hover {
+      box-shadow: var(--shadow-md);
+    }
+
+    .product-card i {
+      font-size: 3rem;
+      color: var(--classic-brown);
+      margin-bottom: 12px;
+    }
+
+    .product-card h4 {
+      font-size: 1.3rem;
+      margin-bottom: 8px;
+    }
+
+    .product-card .product-price {
+      font-weight: 700;
+      color: var(--gold);
+      font-size: 1.3rem;
+      margin: 10px 0;
+    }
+
+    /* ========== 6. CARE GUIDE (DISTINCT) ========== */
+    .care-section {
+      background: #f1ece3;
+    }
+
+    .care-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 28px;
+    }
+
+    .care-item {
+      background: white;
+      padding: 28px 22px;
+      border-radius: 18px;
+      box-shadow: var(--shadow-sm);
+      border-left: 6px solid var(--gold);
+    }
+
+    .care-item h4 {
+      font-size: 1.4rem;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .care-item h4 i {
+      color: var(--gold);
+    }
+
+    .care-item p {
+      color: var(--text-light);
+      font-size: 0.96rem;
+    }
+
+    /* ========== 7. BLOG (DISTINCT) ========== */
+    .blog-section {
+      background: #ffffff;
+    }
+
+    .blog-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+    }
+
+    .blog-post {
+      background: var(--cream);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--soft-gold);
+    }
+
+    .blog-post img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 0;
+    }
+
+    .blog-content {
+      padding: 22px 20px 25px;
+    }
+
+    .blog-content h4 {
+      font-size: 1.4rem;
+      margin-bottom: 8px;
+    }
+
+    .blog-meta {
+      font-family: var(--font-accent);
+      font-size: 0.8rem;
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 12px;
+    }
+
+    /* ========== 8. ABOUT (DISTINCT) ========== */
+    .about-section {
+      background: #e9dfd1;
+    }
+
+    .about-content {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 50px;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .about-text {
+      flex: 1 1 400px;
+      background: rgba(255, 255, 255, 0.6);
+      padding: 40px;
+      border-radius: 24px;
+      backdrop-filter: blur(2px);
+      border: 1px solid var(--soft-gold);
+    }
+
+    .about-text h3 {
+      font-size: 2rem;
+      margin-bottom: 18px;
+    }
+
+    .about-text p {
+      margin-bottom: 18px;
+      color: var(--text-light);
+    }
+
+    .about-image {
+      flex: 1 1 350px;
+    }
+
+    .about-image img {
+      border: 6px solid white;
+      box-shadow: var(--shadow-md);
+    }
+
+    /* ========== 9. TESTIMONIALS (DISTINCT) ========== */
+    .testimonials-section {
+      background: #f6f0e7;
+    }
+
+    .testimonial-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 28px;
+    }
+
+    .testimonial-card {
+      background: white;
+      padding: 28px 24px;
+      border-radius: 24px 24px 24px 8px;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--soft-gold);
+      position: relative;
+      font-style: italic;
+    }
+
+    .testimonial-card i.fa-quote-left {
+      color: var(--gold);
+      font-size: 2rem;
+      opacity: 0.5;
+      margin-bottom: 10px;
+    }
+
+    .testimonial-card p {
+      color: var(--text-light);
+      margin: 14px 0;
+    }
+
+    .testimonial-card h5 {
+      font-family: var(--font-heading);
+      font-size: 1.1rem;
+      color: var(--classic-brown);
+      font-style: normal;
+      text-align: right;
+    }
+
+    /* ========== 10. FAQ (DISTINCT) ========== */
+    .faq-section {
+      background: #fdfaf5;
+    }
+
+    .faq-item {
+      background: white;
+      border-radius: 16px;
+      padding: 24px 28px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-sm);
+      border-left: 8px solid var(--gold);
+      transition: all 0.2s;
+    }
+
+    .faq-item:hover {
+      border-left-color: var(--classic-brown);
+    }
+
+    .faq-item h4 {
+      font-size: 1.3rem;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .faq-item p {
+      color: var(--text-light);
+      font-size: 0.98rem;
+    }
+
+    /* ========== 11. CONTACT (DISTINCT) ========== */
+    .contact-section {
+      background: #e2d6c4;
+    }
+
+    .contact-wrapper {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 40px;
+      background: rgba(255, 255, 255, 0.7);
+      padding: 40px;
+      border-radius: 30px;
+      backdrop-filter: blur(4px);
+      border: 1px solid var(--soft-gold);
+    }
+
+    .contact-info {
+      flex: 1 1 280px;
+    }
+
+    .contact-info h3 {
+      font-size: 1.8rem;
+      margin-bottom: 20px;
+    }
+
+    .contact-info p {
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 1rem;
+    }
+
+    .contact-info i {
+      color: var(--classic-brown);
+      width: 24px;
+      font-size: 1.2rem;
+    }
+
+    .contact-form {
+      flex: 2 1 400px;
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+      width: 100%;
+      padding: 14px 18px;
+      margin-bottom: 18px;
+      border: 1px solid var(--soft-gold);
+      border-radius: 30px;
+      font-family: var(--font-body);
+      background: white;
+      font-size: 0.95rem;
+      outline: none;
+      transition: 0.2s;
+    }
+
+    .contact-form input:focus,
+    .contact-form textarea:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(201, 168, 124, 0.2);
+    }
+
+    .contact-form textarea {
+      border-radius: 20px;
+      resize: vertical;
+    }
+
+    .contact-form .btn {
+      width: 100%;
+      border: none;
+    }
+
+    /* ========== FOOTER ========== */
+    .main-footer {
+      background: var(--deep-brown);
+      color: var(--soft-gold);
+      text-align: center;
+      padding: 40px 20px;
+      font-family: var(--font-accent);
+      letter-spacing: 1px;
+      font-size: 0.9rem;
+    }
+
+    .main-footer i {
+      color: var(--gold);
+      margin: 0 4px;
+    }
+
+    /* ========== RESPONSIVE ========== */
+    @media (max-width: 768px) {
+      .section-title {
+        font-size: 2.2rem;
+      }
+      .video-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+      }
+      .home-section {
+        min-height: calc(100svh - 82px);
+        padding: 40px 16px;
+        background-position: center 50%;
+      }
+      .home-hero h1 {
+        font-size: 2.8rem;
+      }
+      .home-hero .tagline {
+        font-size: 1rem;
+        letter-spacing: 2px;
+      }
+      .header-inner {
+        flex-direction: column;
+      }
+      .nav-links {
+        justify-content: center;
+        gap: 16px;
+        font-size: 0.8rem;
+      }
+      .contact-wrapper {
+        padding: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========== HEADER & NAVIGATION (integrated) ========== -->
+  <header class="main-header">
+    <div class="container header-inner">
+      <div class="logo">
+        <i class="fas fa-paw"></i> Ferret Haven
+      </div>
+      <ul class="nav-links">
+        <li><a href="#home" class="active">Home</a></li>
+        <li><a href="#available">Available</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#shop">Shop</a></li>
+        <li><a href="#care">Care Guide</a></li>
+        <li><a href="#blog">Blog</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#testimonials">Testimonials</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- ========== 1. HOME (DISTINCT) ========== -->
+  <section id="home" class="page-section home-section">
+    <div class="container home-hero">
+      <h1>Ferret Haven</h1>
+      <div class="tagline">Where Joy Meets Whiskers</div>
+      <div class="home-cta">
+        <a href="#available" class="btn btn-primary">Meet Our Ferrets</a>
+        <a href="#contact" class="btn btn-outline">Visit Us</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 2. AVAILABLE FERRETS (DISTINCT) ========== -->
+  <section id="available" class="page-section available-section">
+    <div class="container">
+      <h2 class="section-title">Available Ferrets</h2>
+      <p class="section-subtitle">Playful, healthy, and ready for loving homes</p>
+      <div class="ferret-grid">
+        <div class="ferret-card">
+          <img src="images/ferret 1.jpeg" alt="Ferret 1">
+          <h3>Bandit</h3>
+          <div class="ferret-detail">Male · 9 weeks · Sable</div>
+          <div class="ferret-price">$250</div>
+          <a href="#contact" class="btn btn-outline">Ask about Bandit</a>
+        </div>
+        <div class="ferret-card">
+          <img src="images/ferret2.jpeg" alt="Ferret 2">
+          <h3>Willow</h3>
+          <div class="ferret-detail">Female · 10 weeks · Albino</div>
+          <div class="ferret-price">$280</div>
+          <a href="#contact" class="btn btn-outline">Ask about Willow</a>
+        </div>
+        <div class="ferret-card">
+          <img src="images/ferret3.jpeg" alt="Ferret 3">
+          <h3>Milo</h3>
+          <div class="ferret-detail">Male · 12 weeks · Champagne</div>
+          <div class="ferret-price">$220</div>
+          <a href="#contact" class="btn btn-outline">Ask about Milo</a>
+        </div>
+        <div class="ferret-card">
+          <img src="images/ferret4.jpeg" alt="Ferret 4">
+          <h3>Luna</h3>
+          <div class="ferret-detail">Female · 11 weeks · Silver</div>
+          <div class="ferret-price">$300</div>
+          <a href="#contact" class="btn btn-outline">Ask about Luna</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 3. GALLERY (DISTINCT) with 10 images and 5 videos ========== -->
+  <section id="gallery" class="page-section gallery-section">
+    <div class="container">
+      <h2 class="section-title">Gallery</h2>
+      <p class="section-subtitle">Moments & Memories</p>
+
+      <!-- 10 pictures -->
+      <div class="gallery-grid">
+        <img src="images/ferret 1.jpeg" alt="Ferret photo 1">
+        <img src="images/ferret2.jpeg" alt="Ferret photo 2">
+        <img src="images/ferret3.jpeg" alt="Ferret photo 3">
+        <img src="images/ferret4.jpeg" alt="Ferret photo 4">
+        <img src="images/ferret5.jpeg" alt="Ferret photo 5">
+        <img src="images/ferret6.jpeg" alt="Ferret photo 6">
+        <img src="images/ferret7.jpeg" alt="Ferret photo 7">
+        <img src="images/ferret8.jpeg" alt="Ferret photo 8">
+        <img src="images/ferret9.jpeg" alt="Ferret photo 9">
+        <img src="images/ferret10.jpeg" alt="Ferret photo 10">
+      </div>
+
+      <!-- 5 videos about ferrets -->
+      <div class="video-grid">
+        <div class="video-item">
+          <video src="videos/ferret1.mp4" title="Ferret video 1" controls></video>
+          <p>Ferret playing</p>
+        </div>
+        <div class="video-item">
+          <video src="videos/ferret2.mp4" title="Ferret video 2" controls></video>
+          <p>Ferret feeding</p>
+        </div>
+        <div class="video-item">
+          <video src="videos/ferret7.mp4" title="Ferret video 7" controls></video>
+          <p>Ferret sleeping</p>
+        </div>
+        <div class="video-item">
+          <video src="videos/ferret4.mp4" title="Ferret video 4" controls></video>
+          <p>Ferret tricks</p>
+        </div>
+        <div class="video-item">
+          <video src="videos/ferret5.mp4" title="Ferret video 5" controls></video>
+          <p>Ferret grooming</p>
+        </div>
+      </div>
+  </section>
+
+  <!-- ========== 4. SERVICES (DISTINCT) ========== -->
+  <section id="services" class="page-section services-section">
+    <div class="container">
+      <h2 class="section-title">Our Services</h2>
+      <p class="section-subtitle">Everything your ferret needs</p>
+      <div class="services-grid">
+        <div class="service-card">
+          <i class="fas fa-heartbeat"></i>
+          <h3>Health Checkups</h3>
+          <p>Regular wellness exams and preventive care by exotic pet specialists.</p>
+        </div>
+        <div class="service-card">
+          <i class="fas fa-cut"></i>
+          <h3>Grooming</h3>
+          <p>Nail trimming, ear cleaning, and coat maintenance for a happy ferret.</p>
+        </div>
+        <div class="service-card">
+          <i class="fas fa-home"></i>
+          <h3>Boarding</h3>
+          <p>Safe and cozy boarding while you're away — lots of playtime included.</p>
+        </div>
+        <div class="service-card">
+          <i class="fas fa-graduation-cap"></i>
+          <h3>Training</h3>
+          <p>Basic obedience and litter training for your furry friend.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 5. SHOP (DISTINCT) ========== -->
+  <section id="shop" class="page-section shop-section">
+    <div class="container">
+      <h2 class="section-title">Shop</h2>
+      <p class="section-subtitle">Handpicked products for ferrets</p>
+      <div class="product-grid">
+        <div class="product-card">
+          <i class="fas fa-bone"></i>
+          <h4>Premium Ferret Food</h4>
+          <div class="product-price">$24.99</div>
+          <a href="#" class="btn btn-outline" style="padding:8px 20px;">Add to Cart</a>
+        </div>
+        <div class="product-card">
+          <i class="fas fa-couch"></i>
+          <h4>Cozy Hammock</h4>
+          <div class="product-price">$19.99</div>
+          <a href="#" class="btn btn-outline" style="padding:8px 20px;">Add to Cart</a>
+        </div>
+        <div class="product-card">
+          <i class="fas fa-tools"></i>
+          <h4>Play Tunnel Set</h4>
+          <div class="product-price">$34.99</div>
+          <a href="#" class="btn btn-outline" style="padding:8px 20px;">Add to Cart</a>
+        </div>
+        <div class="product-card">
+          <i class="fas fa-brush"></i>
+          <h4>Grooming Kit</h4>
+          <div class="product-price">$29.99</div>
+          <a href="#" class="btn btn-outline" style="padding:8px 20px;">Add to Cart</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 6. CARE GUIDE (DISTINCT) ========== -->
+  <section id="care" class="page-section care-section">
+    <div class="container">
+      <h2 class="section-title">Care Guide</h2>
+      <p class="section-subtitle">Essential tips for happy ferrets</p>
+      <div class="care-grid">
+        <div class="care-item">
+          <h4><i class="fas fa-utensils"></i> Diet</h4>
+          <p>High-protein, high-fat food is essential. Avoid sugary treats and dairy. Fresh water always.</p>
+        </div>
+        <div class="care-item">
+          <h4><i class="fas fa-clock"></i> Playtime</h4>
+          <p>At least 4 hours of supervised play outside the cage daily. Ferrets are active and curious.</p>
+        </div>
+        <div class="care-item">
+          <h4><i class="fas fa-home"></i> Housing</h4>
+          <p>A spacious multi-level cage with hammocks, tunnels, and a litter box. Keep away from drafts.</p>
+        </div>
+        <div class="care-item">
+          <h4><i class="fas fa-stethoscope"></i> Health</h4>
+          <p>Annual vet visits are crucial. Watch for signs of adrenal disease or dental issues.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 7. BLOG (DISTINCT) ========== -->
+  <section id="blog" class="page-section blog-section">
+    <div class="container">
+      <h2 class="section-title">From the Blog</h2>
+      <p class="section-subtitle">Stories, advice, and ferret fun</p>
+      <div class="blog-grid">
+        <div class="blog-post">
+          <img src="images/ferret3.jpeg" alt="ferret3">
+          <div class="blog-content">
+            <div class="blog-meta">decenber 03, 2026</div>
+            <h4>Understanding Ferret Body Language</h4>
+            <p>Learn to read the dook, the war dance, and other funny ferret behaviors.</p>
+          </div>
+        </div>
+        <div class="blog-post">
+          <img src="images/ferret2.jpeg" alt="ferret2">
+          <div class="blog-content">
+            <div class="blog-meta">decenber 01, 2026</div>
+            <h4>DIY Ferret Toys You Can Make at Home</h4>
+            <p>Simple, safe, and inexpensive toys to keep your ferret entertained.</p>
+          </div>
+        </div>
+        <div class="blog-post">
+          <img src="images/ferret 1.jpeg" alt="ferret1">
+          <div class="blog-content">
+            <div class="blog-meta">decenber 02, 2026</div>
+            <h4>Introducing a New Ferret to the Family</h4>
+            <p>Tips for a smooth introduction and avoiding territorial disputes.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+s
+  <!-- ========== 8. ABOUT (DISTINCT) ========== -->
+  <section id="about" class="page-section about-section">
+    <div class="container">
+      <h2 class="section-title">About Us</h2>
+      <p class="section-subtitle">Our passion for ferrets</p>
+      <div class="about-content">
+        <div class="about-text">
+          <h3>Ferret Haven</h3>
+          <p>Founded in 2010, Ferret Haven is a family-owned business dedicated to the well-being of ferrets. We breed selectively for health and temperament, and we provide a lifetime of support to every new owner.</p>
+          <p>Our facility is designed to mimic a natural environment, with plenty of enrichment and socialization. We believe every ferret deserves a loving home, and we carefully screen potential adopters.</p>
+          <p>Beyond adoptions, we offer grooming, boarding, and educational resources to ensure these delightful creatures thrive.</p>
+        </div>
+        <div class="about-image">
+          <img src="images/ferret6.jpeg" alt="ferret6">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 9. TESTIMONIALS (DISTINCT) ========== -->
+  <section id="testimonials" class="page-section testimonials-section">
+    <div class="container">
+      <h2 class="section-title">Testimonials</h2>
+      <p class="section-subtitle">What our clients say</p>
+      <div class="testimonial-grid">
+        <div class="testimonial-card">
+          <i class="fas fa-quote-left"></i>
+          <p>“We adopted our ferret pepper from ferret Haven and it was the best decision we ever made. She came to us healthy ,well-tamed, and already used to people. The team explained everything  to us -food, cage, playtime, and vet care. Today  pepper is the joy of our home, playful and of life. We recommend Ferret  Haven to anyone who want a happy, healthy ferret .s”</p>
+          <h5>– Emily & James</h5>
+        </div>
+        <div class="testimonial-card">
+          <i class="fas fa-quote-left"></i>
+          <p>“I brought my ferret in for grooming and I was very impressed. The staff were gentle, patient, and they really know how to handle ferrets. My ferret came back clean, nails trimmed, coat soft, and totally calm- no stress at all. They even gave me tips on how to groom him at home. This is now the only place I trust for grooming.”</p>
+          <h5>– Michael R.</h5>
+        </div>
+        <div class="testimonial-card">
+          <i class="fas fa-quote-left"></i>
+          <p>“I was worried about leaving my ferret when I travelled, but Ferret Haven gave me total peace of mind. They send me updates, photos, and made sure she was eating, playing, and sleeping well. When I came back, she was happy and healthy, like she never left home. They are professional, caring, and they truly 	love ferret. I will definitely book again.”</p>
+          <h5>– Sarah K.</h5>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 10. FAQ (DISTINCT) ========== -->
+  <section id="faq" class="page-section faq-section">
+    <div class="container">
+      <h2 class="section-title">FAQ</h2>
+      <p class="section-subtitle">Common questions</p>
+      <div class="faq-item">
+        <h4>Are ferrets good pets for families with children? <i class="fas fa-chevron-down" style="font-size:1rem; color:var(--gold);"></i></h4>
+        <p>Yes, with supervision. Ferrets are playful and social but can nip during play. We recommend them for children over 8.</p>
+      </div>
+      <div class="faq-item">
+        <h4>How long do ferrets live? <i class="fas fa-chevron-down" style="font-size:1rem; color:var(--gold);"></i></h4>
+        <p>Typically 6 to 10 years with proper care and nutrition.</p>
+      </div>
+      <div class="faq-item">
+        <h4>Do ferrets get along with cats and dogs? <i class="fas fa-chevron-down" style="font-size:1rem; color:var(--gold);"></i></h4>
+        <p>With careful introductions, many ferrets live peacefully with other pets. Always supervise interactions.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 11. CONTACT (DISTINCT) ========== -->
+  <section id="contact" class="page-section contact-section">
+    <div class="container">
+      <h2 class="section-title">Contact Us</h2>
+      <p class="section-subtitle">We'd love to hear from you</p>
+      <div class="contact-wrapper">
+        <div class="contact-info">
+          <h3>Get in touch</h3>
+          <p><i class="fas fa-map-marker-alt"></i> Austin,Texas, USA</p>
+          <p><i class="fas fa-phone-alt"></i> (555) 123-4567</p>
+          <p><i class="fas fa-envelope"></i> hello@ferrethaven.com</p>
+          <p><i class="fas fa-clock"></i> Mon–Sat: 9am – 6pm</p>
+        </div>
+        <div class="contact-form">
+          <form>
+            <input type="text" placeholder="Your Name" required>
+            <input type="email" placeholder="Your Email" required>
+            <textarea rows="4" placeholder="Your message..."></textarea>
+            <button type="submit" class="btn btn-primary">Send Message</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="main-footer">
+    <p><i class="fas fa-paw"></i> Ferret Haven – Trusted ferret breeder in Austin, Texas<i class="fas fa-paw"></i></p>
+    <p style="margin-top: 12px; font-size: 0.8rem;">&copy; 2026 Ferret Haven. All rights reserved.</p>
+  </footer>
+
+  <!-- Smooth scroll for anchor links (optional enhancement) -->
+  <script>
+    document.querySelectorAll('.nav-links a, .btn[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        const href = this.getAttribute('href');
+        if (href.startsWith('#')) {
+          e.preventDefault();
+          const target = document.querySelector(href);
+          if (target) {
+            target.scrollIntoView({ behavior: 'smooth' });
+            // update active nav
+            document.querySelectorAll('.nav-links a').forEach(link => link.classList.remove('active'));
+            const navLink = document.querySelector(`.nav-links a[href="${href}"]`);
+            if (navLink) navLink.classList.add('active');
+          }
+        }
+      });
+    });
+  </script>
+</body>
+</html>
