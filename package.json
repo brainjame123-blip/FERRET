@@ -1,0 +1,15 @@
+{
+  "name": "ferret-haven-website",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "check": "node --check api/enquiries.js"
+  },
+  "dependencies": {
+    "@neondatabase/serverless": "^1.0.1",
+    "nodemailer": "^6.10.1"
+  }
+}

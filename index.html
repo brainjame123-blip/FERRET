@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Ferret Haven | Austin, Texas</title>
-  <meta name="description" content="Healthy, socialized ferrets and trusted ferret care in Austin, Texas.">
+  <title>Ferret Haven | Classic Ferret Business</title>
+  <meta name="description" content="Healthy, socialized ferrets and trusted ferret care.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,700&display=swap" rel="stylesheet">
@@ -579,6 +579,19 @@
     .contact-form textarea { min-height: 150px; resize: vertical; }
     .contact-form textarea, .contact-form button { grid-column: 1 / -1; }
     .contact-form button { border: 0; background: #fff; color: var(--brown-dark); }
+    .contact-form button:disabled { cursor: wait; opacity: .7; }
+    .form-trap {
+      position: absolute;
+      left: -10000px;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+    }
+    .form-status {
+      grid-column: 1 / -1;
+      min-height: 1.5em;
+      color: #fff;
+    }
 
     .footer {
       padding: 26px 0;
@@ -699,7 +712,7 @@
     <section id="home" class="hero">
       <div class="container hero-inner">
         <div class="hero-content">
-          <div class="hero-kicker">Austin, Texas</div>
+          <div class="hero-kicker">Thoughtfully raised ferrets</div>
           <h1>Life is better with whiskers.</h1>
           <p>Thoughtfully raised, healthy ferrets for loving homes—supported by expert care from the first hello and beyond.</p>
           <div style="display:flex; gap:12px; flex-wrap:wrap">
@@ -849,18 +862,20 @@
 
     <section id="contact" class="section-pad contact">
       <div class="container contact-layout">
-        <div><p class="eyebrow">Come say hello</p><h2 class="section-heading">Meet your new companion.</h2><div class="contact-details"><p><i class="fas fa-location-dot"></i>Austin, Texas, USA</p><p><i class="fas fa-phone"></i>(555) 123-4567</p><p><i class="fas fa-envelope"></i>hello@ferrethaven.com</p><p><i class="fas fa-clock"></i>Monday–Saturday, 9am–6pm</p></div></div>
+        <div><p class="eyebrow">Come say hello</p><h2 class="section-heading">Meet your new companion.</h2><div class="contact-details"><p><i class="fas fa-envelope"></i>Info@ferrethavens.com</p><p><i class="fas fa-clock"></i>Monday–Saturday, 9am–6pm</p></div></div>
         <form class="contact-form" id="contact-form">
-          <input type="text" name="name" placeholder="Your name" required>
-          <input type="email" name="email" placeholder="Email address" required>
-          <textarea name="message" placeholder="Tell us which ferret or service interests you..." required></textarea>
+          <input type="text" name="name" placeholder="Your name" maxlength="120" required>
+          <input type="email" name="email" placeholder="Email address" maxlength="254" required>
+          <textarea name="message" placeholder="Tell us which ferret or service interests you..." maxlength="5000" required></textarea>
+          <div class="form-trap" aria-hidden="true"><label>Leave this field empty<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
           <button class="btn" type="submit">Send enquiry <i class="fas fa-arrow-right"></i></button>
+          <p id="contact-status" class="form-status" role="status" aria-live="polite"></p>
         </form>
       </div>
     </section>
   </main>
 
-  <footer class="footer"><div class="container footer-inner"><span>© 2026 Ferret Haven. Austin, Texas.</span><span>Health, happiness, and a little mischief.</span></div></footer>
+  <footer class="footer"><div class="container footer-inner"><span>© 2026 Ferret Haven.</span><span>Health, happiness, and a little mischief.</span></div></footer>
 
   <div class="lightbox" role="dialog" aria-modal="true" aria-label="Gallery image">
     <button class="lightbox-close" type="button" aria-label="Close gallery"><i class="fas fa-xmark"></i></button>
@@ -911,11 +926,35 @@
     });
 
     document.querySelector('#contact-form').addEventListener('submit', event => {
-      event.preventEvent?.();
       event.preventDefault();
-      const button = event.currentTarget.querySelector('button');
-      button.innerHTML = 'Enquiry ready <i class="fas fa-check"></i>';
-      setTimeout(() => { button.innerHTML = 'Send enquiry <i class="fas fa-arrow-right"></i>'; }, 3000);
+      const form = event.currentTarget;
+      const button = form.querySelector('button[type="submit"]');
+      const status = document.querySelector('#contact-status');
+      const originalButtonText = button.textContent.trim();
+      button.disabled = true;
+      button.textContent = 'Sending...';
+      status.textContent = '';
+
+      fetch('/api/enquiries', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(Object.fromEntries(new FormData(form)))
+      })
+        .then(async response => {
+          const result = await response.json();
+          if (!response.ok) {
+            throw new Error(result.error || 'We could not submit your enquiry. Please try again.');
+          }
+          form.reset();
+          status.textContent = 'Thank you. Your enquiry has been sent.';
+        })
+        .catch(error => {
+          status.textContent = error.message || 'We could not submit your enquiry. Please try again.';
+        })
+        .finally(() => {
+          button.disabled = false;
+          button.innerHTML = `${originalButtonText} <i class="fas fa-arrow-right"></i>`;
+        });
     });
 
     const sections = [...document.querySelectorAll('main section[id]')];

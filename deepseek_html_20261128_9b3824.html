@@ -736,6 +736,20 @@
       border: none;
     }
 
+    .form-trap {
+      position: absolute;
+      left: -10000px;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+    }
+
+    .form-status {
+      min-height: 1.5em;
+      margin-top: 12px;
+      font-family: var(--font-accent);
+    }
+
     /* ========== FOOTER ========== */
     .main-footer {
       background: var(--deep-brown);
@@ -1102,17 +1116,19 @@ s
       <div class="contact-wrapper">
         <div class="contact-info">
           <h3>Get in touch</h3>
-          <p><i class="fas fa-map-marker-alt"></i> Austin,Texas, USA</p>
-          <p><i class="fas fa-phone-alt"></i> (555) 123-4567</p>
-          <p><i class="fas fa-envelope"></i> hello@ferrethaven.com</p>
+          <p><i class="fas fa-envelope"></i> Info@ferrethavens.com</p>
           <p><i class="fas fa-clock"></i> Mon–Sat: 9am – 6pm</p>
         </div>
         <div class="contact-form">
-          <form>
-            <input type="text" placeholder="Your Name" required>
-            <input type="email" placeholder="Your Email" required>
-            <textarea rows="4" placeholder="Your message..."></textarea>
+          <form id="contact-form">
+            <input type="text" name="name" placeholder="Your Name" maxlength="120" required>
+            <input type="email" name="email" placeholder="Your Email" maxlength="254" required>
+            <textarea name="message" rows="4" maxlength="5000" placeholder="Your message..." required></textarea>
+            <div class="form-trap" aria-hidden="true">
+              <label>Leave this field empty<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+            </div>
             <button type="submit" class="btn btn-primary">Send Message</button>
+            <p id="contact-status" class="form-status" role="status" aria-live="polite"></p>
           </form>
         </div>
       </div>
@@ -1121,12 +1137,42 @@ s
 
   <!-- ========== FOOTER ========== -->
   <footer class="main-footer">
-    <p><i class="fas fa-paw"></i> Ferret Haven – Trusted ferret breeder in Austin, Texas<i class="fas fa-paw"></i></p>
+    <p><i class="fas fa-paw"></i> Ferret Haven – Trusted ferret breeder<i class="fas fa-paw"></i></p>
     <p style="margin-top: 12px; font-size: 0.8rem;">&copy; 2026 Ferret Haven. All rights reserved.</p>
   </footer>
 
   <!-- Smooth scroll for anchor links (optional enhancement) -->
   <script>
+    const contactForm = document.querySelector('#contact-form');
+    const contactStatus = document.querySelector('#contact-status');
+    const contactButton = contactForm.querySelector('button[type="submit"]');
+
+    contactForm.addEventListener('submit', async event => {
+      event.preventDefault();
+      contactButton.disabled = true;
+      contactButton.textContent = 'Sending...';
+      contactStatus.textContent = '';
+
+      try {
+        const response = await fetch('/api/enquiries', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(Object.fromEntries(new FormData(contactForm)))
+        });
+        const result = await response.json();
+        if (!response.ok) {
+          throw new Error(result.error || 'We could not submit your enquiry. Please try again.');
+        }
+        contactForm.reset();
+        contactStatus.textContent = 'Thank you. Your enquiry has been sent.';
+      } catch (error) {
+        contactStatus.textContent = error.message || 'We could not submit your enquiry. Please try again.';
+      } finally {
+        contactButton.disabled = false;
+        contactButton.textContent = 'Send Message';
+      }
+    });
+
     document.querySelectorAll('.nav-links a, .btn[href^="#"]').forEach(anchor => {
       anchor.addEventListener('click', function(e) {
         const href = this.getAttribute('href');
